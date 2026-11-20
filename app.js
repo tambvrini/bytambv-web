@@ -7,7 +7,8 @@ const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top /
 
 /* ---------- data ---------- */
 const CLIPS = [
-  { t: 'Mas que se', v: '136K', img: 'masquese', url: 'https://www.youtube.com/watch?v=b7Q6FWaLPWg', tag: 'Nuevo', likes: '5.2K', dur: '2:29', age: '2026-10-13' },
+  { t: 'FRXGIL', v: '150K', src: 'https://i.ytimg.com/vi/v7nmFd9JW5E/maxresdefault.jpg', url: 'https://www.youtube.com/watch?v=v7nmFd9JW5E', tag: 'Nuevo' },
+  { t: 'Mas que se', v: '136K', img: 'masquese', url: 'https://www.youtube.com/watch?v=b7Q6FWaLPWg', likes: '5.2K', dur: '2:29', age: '2026-10-13' },
   { t: 'Crysel', v: '497K', img: 'crysel', url: 'https://www.youtube.com/watch?v=RX7UUcbB6rE', likes: '14K', dur: '3:17', age: '2025-11-20' },
   { t: 'VUDU', v: '444K', img: 'vudu', url: 'https://www.youtube.com/watch?v=pBTnjICATt8', likes: '11K', age: '2026-08-26' },
   { t: 'Corona de Flores', v: '95K', img: 'corona', url: 'https://www.youtube.com/watch?v=Rw9RxRElJAU', dur: '2:18', age: '6m' },
@@ -55,7 +56,7 @@ $$('#lema .w').forEach((w, i) => { w.classList.add('in-w'); w.style.animationDel
 $('#marq').innerHTML = [...LOGOS, ...LOGOS].map(l => `<img src="logos/${l}.png" alt="${l}" class="${SQ.has(l) ? 'sq' : ''}">`).join('');
 $('#ixlinks').innerHTML = ['YouTube|https://www.youtube.com/@TAMBV', 'Spotify|https://open.spotify.com/artist/05xmF2p7odRwlPQsQPnadk', 'Instagram|https://www.instagram.com/tambv_/', 'TAMBVRINI|https://www.tambvrini.com/', 'FORMA.MOV|https://formamov.com/'].map(s => { const [t, u] = s.split('|'); return `<a href="${u}" target="_blank" rel="noopener" data-scr>${t} ↗</a>`; }).join('');
 
-$('#rows').innerHTML = CLIPS.map((c, i) => `<li class="row"><a href="${c.url}" target="_blank" rel="noopener" data-cur="PLAY" data-dur="${c.dur || ''}" data-age="${c.age || ''}" data-likes="${c.likes || ''}" data-feat="${c.feat || ''}" data-new="${c.tag ? 1 : ''}"><span class="n mono">${String(i + 1).padStart(2, '0')}</span><span class="t">${c.t}${c.tag ? ` <sup class="mono" data-en="New">${c.tag}</sup>` : ''}</span><span class="th"><img src="img/${c.img}.jpg" alt="${c.t}" loading="lazy"></span><span class="v">${c.v}</span><span class="go mono">Play ↗</span></a></li>`).join('');
+$('#rows').innerHTML = CLIPS.map((c, i) => `<li class="row"><a href="${c.url}" target="_blank" rel="noopener" data-cur="PLAY" data-dur="${c.dur || ''}" data-age="${c.age || ''}" data-likes="${c.likes || ''}" data-feat="${c.feat || ''}" data-new="${c.tag ? 1 : ''}"><span class="n mono">${String(i + 1).padStart(2, '0')}</span><span class="t">${c.t}${c.tag ? ` <sup class="mono" data-en="New">${c.tag}</sup>` : ''}</span><span class="th"><img src="${c.src || `img/${c.img}.jpg`}"${c.src ? ` onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')"` : ''} alt="${c.t}" loading="lazy"></span><span class="v">${c.v}</span><span class="go mono">Play ↗</span></a></li>`).join('');
 
 $('#tiles').innerHTML = TILES.map(c => `<a class="tile ${c.k}" href="${c.url}" target="_blank" rel="noopener" data-cur="VER"><img class="bg" src="img/${c.img}.jpg" alt="${c.b}" loading="lazy">${c.nologo ? '' : `<span class="tl">${c.logo ? `<img src="logos/${c.logo}.png" alt="">` : `<b>${c.b}</b>`}</span>`}<span class="bl"><b class="cond">${c.m}</b><span class="mono" data-en="${c.b} — ${c.le}">${c.b} — ${c.l}</span></span></a>`).join('');
 $('#more').innerHTML = '<span class="mono" style="color:var(--mute)" data-en="Also">También</span>' + MORE.map(m => `<a ${m.url ? `href="${m.url}" target="_blank" rel="noopener"` : ''} title="${m.b}"><img class="${m.sq ? 'sq' : ''}" src="logos/${m.logo}.png" alt="${m.b}"></a>`).join('');
