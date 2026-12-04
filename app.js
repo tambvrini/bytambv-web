@@ -41,7 +41,9 @@ const MERCH = [
 ];
 const FRAMES = ['gd-boy', 'gd1', 'gd2', 'gd3', 'gd4', 'gd6', 'gd7'];
 const LINESI = { es: ['Un romance psicológico.', 'Anime de los 90.', 'Deseo, confianza…', '…y oscuridad.'], en: ['A psychological romance.', '90s anime.', 'Desire, trust…', '…and darkness.'] };
-let LANG = 'es', LINES = LINESI.es;
+const FRAMES2 = ['lb-aerial', 'lb-street', 'lb-wave', 'lb-kitchen', 'lb-tv'];
+const LINESI2 = { es: ['Nevada, 1955.', 'Un pueblo perfecto en mitad del desierto.', 'Todos sonríen. Nadie parpadea.', 'Mañana es el gran día.'], en: ['Nevada, 1955.', 'A perfect little town in the middle of the desert.', 'Everyone smiles. Nobody blinks.', 'Tomorrow is the big day.'] };
+let LANG = 'es', LINES = LINESI.es, LINES2 = LINESI2.es;
 
 /* ---------- grain texture (generated once) ---------- */
 {
@@ -125,6 +127,9 @@ const raws = $$('.rawph');
 const frames = $('#frames'), fipin = $('#fipin'), filmst = $('#filmst'), sub = $('#sub'), fprog = $('#fprog');
 frames.innerHTML = FRAMES.map((f, i) => `<img src="img/${f}.jpg" alt="" loading="${i ? 'lazy' : 'eager'}">`).join('');
 const fimgs = $$('img', frames); let fk = -1, sk = -1;
+const frames2 = $('#frames2'), fipin2 = $('#fipin2'), filmst2 = $('#filmst2'), sub2 = $('#sub2'), fprog2 = $('#fprog2');
+frames2.innerHTML = FRAMES2.map(f => `<img src="img/${f}.jpg" alt="" loading="lazy">`).join('');
+const fimgs2 = $$('img', frames2); let fk2 = -1, sk2 = -1;
 
 /* merch */
 const stage = $('#stage'), pn = $('#pn'), pp = $('#pp');
@@ -161,6 +166,11 @@ function loop(now) {
   if (k !== fk) { fimgs.forEach((m, i) => { m.classList.toggle('on', i === k); m.classList.remove('flick'); }); if (fk >= 0 && !reduce) { void fimgs[k].offsetWidth; fimgs[k].classList.add('flick'); } fk = k; }
   const s = Math.min(LINES.length - 1, Math.floor(q * LINES.length)); if (s !== sk) { sk = s; sub.textContent = LINES[s]; }
   filmst.style.setProperty('--b', `${clamp(13 - q * 30, 7, 13)}vh`); fprog.style.transform = `scaleX(${q})`;
+  // film 2 · Little Boy
+  const q2 = prog(fipin2), k2 = q2 < .2 ? 0 : Math.min(fimgs2.length - 1, 1 + Math.floor((q2 - .2) / .8 * (fimgs2.length - 1)));
+  if (k2 !== fk2) { fimgs2.forEach((m, i) => { m.classList.toggle('on', i === k2); m.classList.remove('flick'); }); if (fk2 >= 0 && !reduce) { void fimgs2[k2].offsetWidth; fimgs2[k2].classList.add('flick'); } fk2 = k2; }
+  const s2 = Math.min(LINES2.length - 1, Math.floor(q2 * LINES2.length)); if (s2 !== sk2) { sk2 = s2; sub2.textContent = LINES2[s2]; }
+  filmst2.style.setProperty('--b', `${clamp(13 - q2 * 30, 7, 13)}vh`); fprog2.style.transform = `scaleX(${q2})`;
   // merch
   if (auto && now - lastMove > 2600 && !reduce) go(1);
   mcur += (mi - mcur) * .085;
@@ -184,7 +194,7 @@ requestAnimationFrame(loop);
 
 /* ---------- ES / EN ---------- */
 function setLang(l) {
-  LANG = l; LINES = LINESI[l]; sk = -1; document.documentElement.lang = l;
+  LANG = l; LINES = LINESI[l]; sk = -1; LINES2 = LINESI2[l]; sk2 = -1; document.documentElement.lang = l;
   $$('[data-en]').forEach(el => {
     if (el.dataset.es === undefined) el.dataset.es = el.dataset.txt || el.textContent.trim();
     const t = l === 'en' ? el.dataset.en : el.dataset.es; delete el.dataset.txt;

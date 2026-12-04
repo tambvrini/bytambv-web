@@ -46,6 +46,7 @@ if (fine && !reduce) tiles.forEach(t => {
 const flash = document.createElement('div'); flash.id = 'flash'; document.body.appendChild(flash);
 const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.boundingClientRect.top > 0 && !reduce) { flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on'); } }), { threshold: .02 });
 const fp = $('#fipin'); if (fp) fio.observe(fp);
+const fp2 = $('#fipin2'); if (fp2) fio.observe(fp2);
 
 /* ---------- magnetic buttons ---------- */
 if (fine && !reduce) $$('.btn, #hero .soc a').forEach(b => {

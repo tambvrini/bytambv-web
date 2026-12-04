@@ -62,7 +62,7 @@
 #contact .cgrid a:hover{color:var(--acc)}
 
 /* ---------- small alt details ---------- */
-#film .fsec{font-family:var(--pix);font-size:clamp(20px,1.8vw,28px);letter-spacing:.08em}
+:is(#film,#film2) .fsec{font-family:var(--pix);font-size:clamp(20px,1.8vw,28px);letter-spacing:.08em}
 @media (prefers-reduced-motion:reduce){.glx.fire,.glx.fire::before,.glx.fire::after,#index.on li{animation:none}}
 @media (max-width:820px){
   #index li .t{font-size:clamp(56px,10.5vh,96px)}
@@ -117,17 +117,11 @@ html,body{overflow-x:clip}
 @media (max-width:820px){.bsec{font-size:32px;top:52px}.bhud{top:calc(52px + 32px * .86 + 22px)}.bphotos .collage{height:56vw}}
 
 /* film: keep the cinema bars + opening, but in the site's own background instead of pure black (the global grain sits on top) */
-#film .lb::before,#film .lb::after{background:var(--bg)}
-#film .st{background:var(--bg)}
+:is(#film,#film2) .lb::before,:is(#film,#film2) .lb::after{background:var(--bg)}
+:is(#film,#film2) .st{background:var(--bg)}
 
 /* festival: WINNER, big and unmistakable */
 .laurel .lf{width:clamp(34px,3.6vw,58px)}
 .laurel b.win{font-size:clamp(34px,3.8vw,64px);white-space:nowrap;line-height:.86;color:#ecebe6;letter-spacing:.02em}
 .laurel .win-s{font-size:13px!important;letter-spacing:.12em!important;opacity:1!important;color:var(--acc)}
 .laurel b.win em{color:var(--acc)}
-
-/* film · two awards */
-#film .awards{display:flex;flex-direction:column;align-items:flex-end;gap:clamp(10px,1.6vh,20px)}
-#film .laurel.l2 b.win{font-size:clamp(26px,2.8vw,46px)}
-#film .laurel.l2 .lf{width:clamp(26px,2.6vw,42px)}
-@media (max-width:820px){#film .awards{align-items:flex-start;gap:0}#film .laurel.l2 b.win{font-size:clamp(20px,6vw,30px)}}

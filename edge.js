@@ -22,7 +22,7 @@ $$('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(() 
 $$('#index li .t').forEach(t => t.addEventListener('pointerenter', () => { if (!reduce) t.innerHTML = breakWord(t.dataset.raw || t.textContent); }));
 
 /* glitch slices: big titles fire a short glitch when they come in, then now and then */
-const GL = ['.bsec', '.vsec', '#film h2'];
+const GL = ['.bsec', '.vsec', '#film h2', '#film2 h2'];
 /* hero: hand-made spiky TAMBV logo instead of typed letters */
 const h1 = $('#h1'); if (h1) h1.innerHTML = '<img class="hlogo" src="img/logo-tambv.svg" alt="TAMBV" width="5278" height="1022" decoding="async" fetchpriority="high">';
 const gls = [];
