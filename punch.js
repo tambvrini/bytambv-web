@@ -253,8 +253,8 @@ addEventListener('scroll', () => { if (brOpen && Math.abs(scrollY - brY) > 120) 
 
 /* ---------- live numbers: /api/stats (YouTube Data API, refreshed daily on the server) ---------- */
 const k1 = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
-/* total followers = live YouTube + live Instagram (30K fallback) + Spotify (~1.5K), floored to the thousand */
-const FOL = { yt: 84300, ig: 30000, sp: 1500 };
+/* total followers = live YouTube + live Instagram (31K fallback) + Spotify (~1.5K), floored to the thousand */
+const FOL = { yt: 84300, ig: 31000, sp: 1500 };
 const paintFollowers = () => { const t = FOL.yt + FOL.ig + FOL.sp; $$('[data-total-followers]').forEach(el => el.textContent = '+' + (t >= 1e6 ? (Math.floor(t / 1e5) / 10).toString() + 'M' : Math.floor(t / 1e3) + 'K')); };
 paintFollowers();
 fetch('/api/stats').then(r => r.ok ? r.json() : null).then(d => {
