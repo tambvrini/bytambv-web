@@ -127,4 +127,14 @@ html,body{overflow-x:clip}
 .laurel b.win em{color:var(--acc)}
 
 /* film 2 · Little Boy: darken the top so the white titles read over bright frames */
-#film2 .fr::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 22%,rgba(0,0,0,0) 46%,rgba(0,0,0,0) 72%,rgba(0,0,0,.45) 100%)}
+:is(#film,#film2) .fr::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 22%,rgba(0,0,0,0) 46%,rgba(0,0,0,0) 72%,rgba(0,0,0,.45) 100%)}
+
+/* official Higgsfield festival logos on the film sections */
+.laurel.hfl{flex-direction:column;align-items:center;gap:10px}
+.laurel.hfl .hflogo{display:block;height:auto;filter:drop-shadow(0 4px 18px rgba(0,0,0,.65))}
+#film .laurel.hfl .hflogo{width:clamp(240px,27vw,430px)}
+#film2 .laurel.hfl .hflogo{width:clamp(200px,21vw,330px)}
+.laurel.hfl .win-s{text-align:center}
+@media (max-width:820px){:is(#film,#film2) .laurel.hfl{transform:none;align-items:flex-start}#film .laurel.hfl .hflogo{width:min(78vw,330px)}#film2 .laurel.hfl .hflogo{width:min(62vw,260px)}.laurel.hfl .win-s{text-align:left}}
+.laurel.hfl{position:relative}
+.laurel.hfl::before{content:"";position:absolute;inset:-30% -18%;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0));pointer-events:none}
